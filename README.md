@@ -27,6 +27,7 @@ Helm → Packaging (conceptual / optional)
 🧠 Architecture
 Developer → GitHub → Jenkins → SonarQube → Docker Image
 → GitHub (K8s Manifests) → ArgoCD → Kubernetes (Minikube)
+
 🔄 CI/CD Workflow
 🔹 Continuous Integration (CI)
 Code pushed to GitHub
@@ -35,40 +36,40 @@ Build using Maven
 Unit testing
 SonarQube analysis
 Docker image build
+
 🔹 Continuous Deployment (CD - GitOps)
 Kubernetes manifests updated in GitHub
 ArgoCD watches repo
 Detects changes
 Automatically deploys to Kubernetes
+
 ⚙️ Implementation Steps
 🔹 1. Clone Repository
 ```
 git clone https://github.com/iam-veeramalla/Jenkins-Zero-To-Hero
 cd java-maven-sonar-argocd-helm-k8s/spring-boot-app
 ```
+
 🔹 2. Build Application
 ```
 mvn clean package
 ```
 Output:
-
 target/spring-boot-web.jar
+
 🔹 3. Run Locally
 java -jar target/spring-boot-web.jar
-
 Access:
-
 http://localhost:8080
+
 🔹 4. Docker Setup
 ```
 docker build -t ultimate-cicd-pipeline:v1 .
 docker run -d -p 8010:8080 ultimate-cicd-pipeline:v1
 ```
 Access:
-
 http://<your-ip>:8010
 <img width="1600" height="801" alt="docker" src="https://github.com/user-attachments/assets/80152a72-c1e4-4a06-aee7-02949546d5a8" />
-
 
 🔹 5. Setup SonarQube
 ```
@@ -83,19 +84,15 @@ cd sonarqube-*/bin/linux-x86-64
 ./sonar.sh start
 ```
 Access:
-
 http://localhost:9000
 <img width="1600" height="812" alt="sonarqube" src="https://github.com/user-attachments/assets/b755d3b4-dd64-4d11-8061-aeb8c0d48ef3" />
 
-
 🔹 6. Jenkins Setup
-
 Start Jenkins:
 ```
 sudo systemctl start jenkins
 ```
 Configure:
-
 GitHub repository
 Maven
 SonarQube token
@@ -104,13 +101,11 @@ Jenkinsfile pipeline
 <img width="1600" height="804" alt="jenkins2" src="https://github.com/user-attachments/assets/b47c70fa-0f59-4c77-a119-212b2b7405ef" />
 <img width="1600" height="801" alt="docker-hub" src="https://github.com/user-attachments/assets/972a76d1-2771-4b38-9547-0a4a0a0df216" />
 
-
 🔹 7. Start Kubernetes (Minikube)
 ```
 minikube start --driver=docker --memory=3072
 ```
 Verify:
-
 kubectl get nodes
 
 🔹 8. Install ArgoCD
@@ -123,12 +118,12 @@ kubectl apply -n argocd \
 ```
 -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 ```
+
 🔹 9. Access ArgoCD UI
 ```
 kubectl port-forward svc/argocd-server -n argocd 8090:443
 ```
 Open:
-
 http://localhost:8090
 <img width="1600" height="800" alt="argocd-1" src="https://github.com/user-attachments/assets/5a5250f0-29d1-4e7e-9ef1-3b7181cae4ef" />
 
@@ -137,10 +132,8 @@ http://localhost:8090
 -n argocd -o jsonpath="{.data.password}" | base64 -d
 ```
 Login:
-
 Username: admin
 Password: <decoded-password>
-
 
 🔹 11. Create Application in ArgoCD
 Application Name: test
@@ -157,9 +150,7 @@ Sync Policy: Automatic
 
 
 Click:
-
 SYNC
-
 Verify:
 
 kubectl get pods
